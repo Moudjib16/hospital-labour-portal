@@ -49,7 +49,7 @@ const HEADLINE_TEXT = `
   COALESCE(r."assistantFullName", '')
 `;
 
-function cleanTerms(query: string): string[] {
+export function cleanTerms(query: string): string[] {
   return query
     .trim()
     .split(/\s+/)
@@ -82,7 +82,7 @@ export async function searchReports(
 
   const total = countRows[0]?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / REPORT_PAGE_SIZE));
-  const current = Math.min(page, totalPages);
+  const current = Math.max(1, Math.min(page, totalPages));
   const offset = (current - 1) * REPORT_PAGE_SIZE;
 
   const rows = (await db.$queryRawUnsafe(
@@ -157,7 +157,7 @@ export async function searchPatients(
 
   const total = await db.patient.count({ where });
   const totalPages = Math.max(1, Math.ceil(total / PATIENT_PAGE_SIZE));
-  const current = Math.min(page, totalPages);
+  const current = Math.max(1, Math.min(page, totalPages));
 
   const patients = await db.patient.findMany({
     where,
