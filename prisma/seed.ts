@@ -1,6 +1,22 @@
+import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { hash } from "bcryptjs";
+
+function getSeedPassword(): string {
+  const password = process.env.SEED_ADMIN_PASSWORD?.trim();
+  if (!password) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD environment variable is required to run the seed script."
+    );
+  }
+  if (password.length < 8) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD must be at least 8 characters long."
+    );
+  }
+  return password;
+}
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
@@ -100,7 +116,8 @@ function makeComplications(): string | null {
 }
 
 async function main() {
-  const passwordHash = await hash("admin123", 12);
+  const seedPassword = getSeedPassword();
+  const passwordHash = await hash(seedPassword, 12);
 
   // ── Users ────────────────────────────────────────────────
   const admin = await prisma.user.upsert({
