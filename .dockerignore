@@ -1,0 +1,17 @@
+.git
+.gitignore
+node_modules
+.next
+out
+coverage
+build
+.env*
+!.env.example
+src/generated/prisma
+.agents
+.claude
+.windsurf
+skills-lock.json
+figures
+*.tsbuildinfo
+npm-debug.log*
