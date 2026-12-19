@@ -48,3 +48,7 @@ next-env.d.ts
 .windsurf/
 .agents/
 skills-lock.json
+
+# local tooling docs
+AGENTS.md
+CLAUDE.md
